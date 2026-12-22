@@ -69,6 +69,10 @@
         phase.textContent = p < 90 ? "正在载入" : "正在启动";
       });
       if (!error.hidden) return;
+      try {
+        for (const file of [files.assets, files.wasm, files.framework])
+          localStorage.setItem("isekai:loaded:" + file.split(".")[1], file);
+      } catch { /* Loading does not depend on this hint. */ }
       const resize = () => { player.Module.devicePixelRatio = pixelRatio(); };
       resize();
       window.addEventListener("resize", resize);
