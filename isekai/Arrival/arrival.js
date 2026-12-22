@@ -40,7 +40,7 @@
     frameworkUrl: "Build/" + files.framework,
     codeUrl: "Build/" + files.wasm,
     // Only content-addressed builds are safe to reuse across releases.
-    cacheControl: url => /\/[a-f0-9]{32}\.(?:data|wasm|framework\.js)\.unityweb$/i.test(url)
+    cacheControl: url => /\/(?:[a-f0-9]{32}\.(?:data|wasm|framework\.js)\.unityweb|[a-z]+-[a-f0-9]{32}\.bundle)$/i.test(url)
       ? "immutable" : "must-revalidate",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "Isekai",
