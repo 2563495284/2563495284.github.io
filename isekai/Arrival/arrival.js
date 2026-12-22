@@ -14,6 +14,7 @@
   function fail(text, detail) {
     if (!error.hidden) return;
     if (detail) console.error(detail);
+    window.isekaiOpening?.done();
     splash.hidden = false;
     splash.classList.remove("ready");
     document.getElementById("loading").hidden = true;
@@ -64,6 +65,7 @@
     try {
       const player = await createUnityInstance(canvas, config, value => {
         const p = Math.floor(value * 100);
+        window.isekaiOpening?.progress(p);
         fill.style.width = percent.textContent = p + "%";
         fill.parentElement.setAttribute("aria-valuenow", p);
         phase.textContent = p < 90 ? "正在载入" : "正在启动";
@@ -77,7 +79,8 @@
       resize();
       window.addEventListener("resize", resize);
       if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
-      canvas.focus({preventScroll: true});
+      window.isekaiOpening?.loaded();
+      if (!canvas.inert) canvas.focus({preventScroll: true});
       splash.classList.add("ready");
       setTimeout(() => { if (error.hidden) splash.hidden = true; }, 260);
     } catch (cause) {
