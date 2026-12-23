@@ -7,13 +7,13 @@
   <title>异世界</title>
   <link rel="preload" href="Arrival/Opening.woff" as="font" type="font/woff" crossorigin fetchpriority="high">
   <link rel="preload" href="Arrival/OpeningRoute.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="Build/905b54d86294603ce3515e4e09822034.loader.js" as="script">
+  <link rel="preload" href="Build/24d5d4e43dab4174ce9e096b27ca4966.loader.js" as="script">
   <script>
     // Hold the animated loading artwork until we know a saved game may exist.
     document.documentElement.classList.add("checking");
     // Start first-visit transfers before the script and stylesheet round trips.
     // Once Unity has cached a file, let its persistent cache serve it directly.
-    for (const file of ["b9acdce678cd43da7800af7f6b46f4f8.data.unityweb", "66ad919257c9800ed97c387514afe3bb.wasm.unityweb", "08dda88de65a66bcf8453a7a0656f406.framework.js.unityweb"]) {
+    for (const file of ["c89a133d85523bed5f709d7a06c15cb9.data.unityweb", "be7eb9792e2ebf5fd032122696d323cf.wasm.unityweb", "69c1a1d4521be45aba4574c9017e9ed6.framework.js.unityweb"]) {
       try {
         if (localStorage.getItem("isekai:loaded:" + file.split(".")[1]) === file) continue;
       } catch { /* Storage can be disabled in private windows. */ }
@@ -230,8 +230,8 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 </style>
   <script defer src="Arrival/arrival.js?v=4"
           onerror="window.arrivalUnavailable = true"
-          data-loader="905b54d86294603ce3515e4e09822034.loader.js" data-framework="08dda88de65a66bcf8453a7a0656f406.framework.js.unityweb"
-          data-wasm="66ad919257c9800ed97c387514afe3bb.wasm.unityweb" data-assets="b9acdce678cd43da7800af7f6b46f4f8.data.unityweb"
+          data-loader="24d5d4e43dab4174ce9e096b27ca4966.loader.js" data-framework="69c1a1d4521be45aba4574c9017e9ed6.framework.js.unityweb"
+          data-wasm="be7eb9792e2ebf5fd032122696d323cf.wasm.unityweb" data-assets="c89a133d85523bed5f709d7a06c15cb9.data.unityweb"
           data-version="1.0"></script>
 </head>
 <body>
@@ -474,6 +474,7 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   margin: auto;
 }
 #opening .opening-cell.target { background: #fbf4dc; box-shadow: inset 0 0 0 .3cqw #aa884a; }
+#opening .opening-cell.preview { background: #cfe1cd; box-shadow: inset 0 0 0 .5cqw var(--pine); }
 #opening:has(.opening-item.dragging) #opening-hint,
 #opening:has(.opening-item.dragging) #opening-bag::before { visibility: hidden; }
 #opening .opening-divider { margin: 4cqw 0 2.5cqw; font-size: 4.4cqw; }
@@ -635,10 +636,17 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
     }
     return true;
   }
+  function highlight(index = -1) {
+    const preview = fits(selected, index);
+    cells.forEach((cell, i) => {
+      cell.classList.toggle("target", fits(selected, i));
+      cell.classList.toggle("preview", preview && (i === index || i === index + 4));
+    });
+  }
   function select(item) {
     selected = item;
     for (const button of items) button.setAttribute("aria-pressed", button === item);
-    cells.forEach((cell, i) => cell.classList.toggle("target", fits(item, i)));
+    highlight();
   }
   function place(item, index) {
     if (index === -1) {
@@ -701,8 +709,7 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
       if (drag?.id !== e.pointerId) return;
       if (!drag.ghost) {
         if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
-        // Only tap-to-place highlights available cells.
-        select(null);
+        select(item);
         const ghost = drag.ghost = item.cloneNode(true);
         ghost.classList.add("dragging");
         ghost.setAttribute("aria-hidden", "true");
@@ -713,6 +720,7 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
       // Position the grabbed cell under the finger, including on wide screens.
       drag.ghost.style.left = (e.clientX - rect.left) + "px";
       drag.ghost.style.top = (e.clientY - rect.top) + "px";
+      highlight(destination(e));
     });
     item.addEventListener("pointerup", e => {
       if (drag?.id !== e.pointerId) return;
