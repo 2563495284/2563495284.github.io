@@ -7,13 +7,13 @@
   <title>异世界</title>
   <link rel="preload" href="Arrival/Opening.woff" as="font" type="font/woff" crossorigin fetchpriority="high">
   <link rel="preload" href="Arrival/OpeningRoute.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="Build/987ff5e2621f884496ea37078e02c9c1.loader.js" as="script">
+  <link rel="preload" href="Build/905b54d86294603ce3515e4e09822034.loader.js" as="script">
   <script>
     // Hold the animated loading artwork until we know a saved game may exist.
     document.documentElement.classList.add("checking");
     // Start first-visit transfers before the script and stylesheet round trips.
     // Once Unity has cached a file, let its persistent cache serve it directly.
-    for (const file of ["fbfb8105d4ecf5d737ac6a8360255879.data.unityweb", "e172aa34593e993eba1119c6ecac8c10.wasm.unityweb", "0aaddbd4965c501a33e9849e444c34d4.framework.js.unityweb"]) {
+    for (const file of ["b9acdce678cd43da7800af7f6b46f4f8.data.unityweb", "66ad919257c9800ed97c387514afe3bb.wasm.unityweb", "08dda88de65a66bcf8453a7a0656f406.framework.js.unityweb"]) {
       try {
         if (localStorage.getItem("isekai:loaded:" + file.split(".")[1]) === file) continue;
       } catch { /* Storage can be disabled in private windows. */ }
@@ -230,8 +230,8 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 </style>
   <script defer src="Arrival/arrival.js?v=4"
           onerror="window.arrivalUnavailable = true"
-          data-loader="987ff5e2621f884496ea37078e02c9c1.loader.js" data-framework="0aaddbd4965c501a33e9849e444c34d4.framework.js.unityweb"
-          data-wasm="e172aa34593e993eba1119c6ecac8c10.wasm.unityweb" data-assets="fbfb8105d4ecf5d737ac6a8360255879.data.unityweb"
+          data-loader="905b54d86294603ce3515e4e09822034.loader.js" data-framework="08dda88de65a66bcf8453a7a0656f406.framework.js.unityweb"
+          data-wasm="66ad919257c9800ed97c387514afe3bb.wasm.unityweb" data-assets="b9acdce678cd43da7800af7f6b46f4f8.data.unityweb"
           data-version="1.0"></script>
 </head>
 <body>
@@ -391,8 +391,8 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   background: #91561e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='2' d='m3 12 6 6L21 6'/%3E%3C/svg%3E") center / 68% no-repeat;
 }
 #opening .level-title { font: 600 5.45cqw/1.2 var(--title); }
-#opening .level-percent { color: #91521a; margin: 1.5cqw 0 2.15cqw; }
-#opening [data-level="2"] .level-description { max-width: 12.5em; }
+#opening .level-focus { color: #91521a; margin: 1.5cqw 0 2.15cqw; }
+#opening .level-description { text-wrap: balance; }
 #opening .opening-pick {
   position: absolute;
   right: 3cqw;
@@ -474,7 +474,8 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   margin: auto;
 }
 #opening .opening-cell.target { background: #fbf4dc; box-shadow: inset 0 0 0 .3cqw #aa884a; }
-#opening .opening-cell.preview { background: #cfe1cd; box-shadow: inset 0 0 0 .5cqw var(--pine); }
+#opening:has(.opening-item.dragging) #opening-hint,
+#opening:has(.opening-item.dragging) #opening-bag::before { visibility: hidden; }
 #opening .opening-divider { margin: 4cqw 0 2.5cqw; font-size: 4.4cqw; }
 #opening #opening-bag {
   display: flex;
@@ -561,21 +562,21 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   <button type="button" data-level="2" aria-pressed="false">
     <span class="opening-medal"></span>
     <span class="level-title">简单</span>
-    <span class="level-percent">平均约需满配的 55%</span>
-    <span class="level-description">装备凑到五六成就能通关，适合想轻松体验的玩家。</span>
+    <span class="level-focus">轻松熟悉合成</span>
+    <span class="level-description">敌人生命较低，<br>适合尝试不同的合成配方。</span>
   </button>
   <button type="button" data-level="1" aria-pressed="true">
     <span class="opening-medal"></span>
     <span class="level-title">中等</span>
-    <span class="level-percent">平均约需满配的 65%</span>
-    <span class="level-description">平均需要六七成配置，难易交替，刷一刷、配一配就能前进。</span>
+    <span class="level-focus">搭配装备，培养主力</span>
+    <span class="level-description">前几关较轻松，<br>后期记得锻造主力武器。</span>
     <span class="opening-pick">推荐</span>
   </button>
   <button type="button" data-level="0" aria-pressed="false">
     <span class="opening-medal"></span>
     <span class="level-title">困难</span>
-    <span class="level-percent">平均约需满配的 75%</span>
-    <span class="level-description">首领关需要接近满配的装备、合成和强化，要反复刷宝。</span>
+    <span class="level-focus">更考验阵盘布局</span>
+    <span class="level-description">敌人更耐打，<br>善用首领遗物和邻接共鸣。</span>
   </button>
   <button type="button" id="opening-start">开始旅程</button>
   <div class="opening-lock">
@@ -634,17 +635,10 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
     }
     return true;
   }
-  function highlight(index = -1) {
-    const preview = fits(selected, index);
-    cells.forEach((cell, i) => {
-      cell.classList.toggle("target", fits(selected, i));
-      cell.classList.toggle("preview", preview && (i === index || i === index + 4));
-    });
-  }
   function select(item) {
     selected = item;
     for (const button of items) button.setAttribute("aria-pressed", button === item);
-    highlight();
+    cells.forEach((cell, i) => cell.classList.toggle("target", fits(item, i)));
   }
   function place(item, index) {
     if (index === -1) {
@@ -707,7 +701,8 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
       if (drag?.id !== e.pointerId) return;
       if (!drag.ghost) {
         if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
-        select(item);
+        // Only tap-to-place highlights available cells.
+        select(null);
         const ghost = drag.ghost = item.cloneNode(true);
         ghost.classList.add("dragging");
         ghost.setAttribute("aria-hidden", "true");
@@ -718,7 +713,6 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
       // Position the grabbed cell under the finger, including on wide screens.
       drag.ghost.style.left = (e.clientX - rect.left) + "px";
       drag.ghost.style.top = (e.clientY - rect.top) + "px";
-      highlight(destination(e));
     });
     item.addEventListener("pointerup", e => {
       if (drag?.id !== e.pointerId) return;
