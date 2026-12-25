@@ -7,13 +7,13 @@
   <title>异世界</title>
   <link rel="preload" href="Arrival/Opening.woff" as="font" type="font/woff" crossorigin fetchpriority="high">
   <link rel="preload" href="Arrival/OpeningRoute.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="Build/d2021ccb574dc858b62dcffa3e482841.loader.js" as="script">
+  <link rel="preload" href="Build/7e5f1c8a5da95e67f4af8ee934d5abf1.loader.js" as="script">
   <script>
     // Hold the animated loading artwork until we know a saved game may exist.
     document.documentElement.classList.add("checking");
     // Start first-visit transfers before the script and stylesheet round trips.
     // Once Unity has cached a file, let its persistent cache serve it directly.
-    for (const file of ["db391826b971c3fa0ca0d3951daf1096.data.unityweb", "ce9bb5cae204b9728b6b801f1e433755.wasm.unityweb", "e84aa376050ca57e7a292500880f2c6f.framework.js.unityweb"]) {
+    for (const file of ["3172a94dc25c8a7434ad5e7e4447c9d8.data.unityweb", "f2789480466e77b86a82c4b934b596db.wasm.unityweb", "0634fdbeafbd31b35e77a400470aa91b.framework.js.unityweb"]) {
       try {
         if (localStorage.getItem("isekai:loaded:" + file.split(".")[1]) === file) continue;
       } catch { /* Storage can be disabled in private windows. */ }
@@ -70,15 +70,30 @@ main {
   background: #102333;
   box-shadow: 0 0 5rem #0009, 0 0 0 1px #f5cea655;
 }
-canvas, #arrival, .veil, .hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+canvas, #arrival, .veil { position: absolute; inset: 0; width: 100%; height: 100%; }
 canvas { display: block; outline: none; touch-action: none; -webkit-touch-callout: none; }
 #arrival { touch-action: none; -webkit-touch-callout: none; }
-#arrival {
-  background: radial-gradient(ellipse at 50% 19%, #fffbf0cc 0%, transparent 46%), url(Arrival/SunlitMeadow.webp) 23% top / auto 87% no-repeat #748b8b;
-  transition: opacity .25s ease-out;
+#arrival { background: linear-gradient(#86c7f5, #fff4de 60%, #142d3c); }
+.party {
+  position: absolute;
+  top: 69.5%;
+  transform: translateY(-70.24%);
+  width: 100%;
+  aspect-ratio: 780 / 1734;
+  background: url(Arrival/Party.webp) center / cover no-repeat;
+  pointer-events: none;
 }
-#arrival.ready { pointer-events: none; opacity: 0; }
-.hills { background: url(Arrival/Far1.webp) 81.4% top / auto 80% no-repeat; }
+.party:not(.moving) canvas { opacity: 0; }
+#arrival.ready { animation: enter .83s both; }
+#arrival.ready::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fffaed;
+  animation: sunlight .83s both;
+}
+@keyframes sunlight { 0%, 70% { opacity: 0; } 84%, 100% { opacity: 1; } }
+@keyframes enter { 0%, 84% { opacity: 1; } 100% { opacity: 0; } }
 .title {
   position: absolute;
   inset: 10% 11% auto;
@@ -102,74 +117,13 @@ h1 {
   color: #1d3d50;
   text-shadow: 0 .32cqw 0 #ffedc2, 0 .57cqw 0 #ac7748;
 }
-.party { position: absolute; inset: 0; }
-.path {
-  position: absolute;
-  inset: 50% 0 19%;
-  background: url(Arrival/Path.webp) 20% bottom / auto 100% no-repeat;
-}
-.hunter, .mage, .warrior {
-  position: absolute;
-  width: var(--span);
-  aspect-ratio: 280/380;
-  /* Feet are at 160,380 on a 280x380 cell, in every drawing. */
-  margin-left: calc(-4 * var(--span) / 7);
-}
-.party div:not(.path)::before, .party div:not(.path)::after {
-  content: "";
-  position: absolute;
-}
-.party div:not(.path)::before {
-  width: 88%;
-  height: 7%;
-  left: 18%;
-  bottom: -3%;
-  background: radial-gradient(ellipse,#3f38469e 10%,#4f405d42 43%,transparent 72%);
-}
-.party div:not(.path)::after {
-  inset: 0;
-  background: var(--art) left center / 800% 100% no-repeat;
-}
-.hunter { --span: 38%; left: 22%; bottom: 32.7%; --art: url(Arrival/HunterIdle.webp); }
-.mage { --span: 37%; left: 51%; bottom: 28.5%; --art: url(Arrival/MageIdle.webp); }
-.warrior { --span: 42%; left: 81%; bottom: 30%; --art: url(Arrival/WarriorIdle.webp); }
-/* Each pair of gusts includes one short blink. Relieve motion at the
-   shoulders while keeping stance and foot contact constant. */
-@media (prefers-reduced-motion: no-preference) {
-  .warrior::after { animation: cloak 4s step-end -0.55s infinite; }
-  .mage::after { animation: cloak 4.17s step-end -0.19s infinite; }
-  .hunter::after { animation: hood 3.85s step-end -1.37s infinite; }
-}
-@keyframes cloak {
-  0%, 50% { background-position-x: 0; }
-  6.8%, 57.14% { background-position-x: 14.2857%; }
-  13.6%, 64.29% { background-position-x: 28.5714%; }
-  20.4%, 71.43% { background-position-x: 42.8571%; }
-  27.2%, 78.57% { background-position-x: 57.1429%; }
-  34% { background-position-x: 71.4286%; }
-  36.5%, 85.71% { background-position-x: 85.7143%; }
-  43.2%, 92.86% { background-position-x: 100%; }
-}
-@keyframes hood {
-  0%, 50% { background-position-x: 0; }
-  7.14%, 56.8% { background-position-x: 14.2857%; }
-  14.29%, 63.6% { background-position-x: 28.5714%; }
-  21.43%, 70.4% { background-position-x: 42.8571%; }
-  28.57%, 77.2% { background-position-x: 57.1429%; }
-  35.71%, 84% { background-position-x: 71.4286%; }
-  90.8% { background-position-x: 85.7143%; }
-  42.86%, 93.3% { background-position-x: 100%; }
-}
 .veil { background: linear-gradient(transparent 72%, #142d3c59 76%, #102c3d 81%, #0c2334 100%); }
+/* The animated scene paints the dark wash underneath the falling equipment. */
+.party.moving ~ .veil { opacity: .18; }
 .kites {
   position: absolute; top: 26%; left: 63%; width: 27%;
   fill: #4a5f77;
   opacity: .72;
-}
-.verge {
-  position: absolute; left: 0; width: 100%; bottom: 20.5%;
-  opacity: .88;
-  filter: blur(.21cqw);
 }
 #loading { position: absolute; inset: auto 14% 8%; }
 .track {
@@ -225,20 +179,21 @@ button:hover { filter: brightness(1.06); }
 button:active { filter: brightness(.92); }
 button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
-  #arrival, #fill { transition: none; }
+  #fill { transition: none; }
+  #arrival.ready, #arrival.ready::after { animation: none; }
 }
 </style>
-  <script defer src="Arrival/arrival.js?v=4"
+  <script defer src="Arrival/arrival.js?v=6"
           onerror="window.arrivalUnavailable = true"
-          data-loader="d2021ccb574dc858b62dcffa3e482841.loader.js" data-framework="e84aa376050ca57e7a292500880f2c6f.framework.js.unityweb"
-          data-wasm="ce9bb5cae204b9728b6b801f1e433755.wasm.unityweb" data-assets="db391826b971c3fa0ca0d3951daf1096.data.unityweb"
+          data-loader="7e5f1c8a5da95e67f4af8ee934d5abf1.loader.js" data-framework="0634fdbeafbd31b35e77a400470aa91b.framework.js.unityweb"
+          data-wasm="f2789480466e77b86a82c4b934b596db.wasm.unityweb" data-assets="3172a94dc25c8a7434ad5e7e4447c9d8.data.unityweb"
           data-version="1.0"></script>
 </head>
 <body>
   <main>
     <canvas id="unity-canvas" width="540" height="960" tabindex="-1" aria-label="异世界"></canvas>
     <section id="arrival">
-      <div class="hills" aria-hidden="true"></div>
+      <div class="party" aria-hidden="true"></div>
       <svg class="kites" viewBox="0 0 140 55" aria-hidden="true">
         <path d="M54 25Q66 21 71 27Q72 19 83 17Q74 21 72 30L69 30Q63 23 54 25Z"/>
         <path d="M6 43Q12 41 16 45Q19 41 26 42Q20 43 17 47L15 47Q11 43 6 43Z"/>
@@ -256,27 +211,6 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
         </svg>
         <h1>异世界</h1>
       </div>
-      <div class="party" aria-hidden="true">
-        <div class="path"></div>
-        <div class="hunter"></div>
-        <div class="warrior"></div>
-        <div class="mage"></div>
-      </div>
-      <svg class="verge" viewBox="0 0 540 167" aria-hidden="true">
-        <g fill="none" stroke="#888b54" stroke-width="2">
-          <path d="M12 167Q20 80 1 29M44 162Q49 85 29 57M52 163Q75 139 77 110M496 164Q490 116 512 90M516 167Q524 102 556 87M489 167Q479 129 449 119"/>
-        </g>
-        <path fill="#889758" d="M9 143Q20 83 45 73Q24 94 9 143M46 143Q24 116 4 117Q31 120 46 143M504 133Q503 82 533 66Q508 94 504 133M41 138Q48 101 64 95Q49 110 41 138M82 156Q64 136 71 109Q60 137 82 156M486 157Q475 111 458 105Q475 122 486 157M514 165Q522 135 548 135Q520 160 514 165"/>
-        <path fill="#cfb361" d="M505 102Q490 94 505 83L508 91Q503 79 510 72L513 85Q508 69 521 58Q528 74 517 82L527 75Q523 89 509 93L520 90Z"/>
-        <path fill="#e9c475" d="M45 77Q14 63 23 54L31 64Q15 48 19 40L26 49Q12 36 20 23Q31 27 31 45L37 38Q42 52 35 58L42 54Z"/>
-        <g id="daisy">
-          <path fill="#fff8e9" d="M41 103C24 99 21 110 37 109C22 115 33 121 41 110C39 127 53 115 46 110C60 118 64 103 49 106C67 98 56 91 46 102C53 84 34 84 41 103Z"/>
-          <circle cx="43" cy="106" r="6" fill="#e9b342"/>
-        </g>
-        <use href="#daisy" transform="translate(49,40) scale(.64)"/>
-        <use href="#daisy" transform="translate(417,34) scale(.76)"/>
-        <use href="#daisy" transform="translate(478,-34) scale(1.15)"/>
-      </svg>
       <div class="veil"></div>
       <div id="loading">
         <div class="track" role="progressbar" aria-label="游戏加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
@@ -296,7 +230,7 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   font-weight: 600;
   font-display: swap;
 }
-.checking #arrival .party, .checking #arrival .hills, .choosing #arrival { display: none; }
+.checking #arrival .party, .choosing #arrival { display: none; }
 #opening {
   --pine: #415853;
   --gold: #ad7732;
@@ -577,7 +511,7 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
     <span class="opening-medal"></span>
     <span class="level-title">困难</span>
     <span class="level-focus">更考验阵盘布局</span>
-    <span class="level-description">敌人更耐打，<br>善用首领遗物和邻接共鸣。</span>
+    <span class="level-description">敌人更耐打，<br>善用首领遗物，难关要换装。</span>
   </button>
   <button type="button" id="opening-start">开始旅程</button>
   <div class="opening-lock">

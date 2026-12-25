@@ -7,12 +7,17 @@
   const phase = document.getElementById("phase");
   const error = document.getElementById("error");
   const retry = error.querySelector("button");
+  const party = splash.querySelector(".party");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let finished = false, march, checking, exitTimer, posterTimer;
   retry.addEventListener("click", () => location.reload());
   canvas.addEventListener("contextmenu", event => event.preventDefault());
   canvas.addEventListener("pointerdown", () => canvas.focus({preventScroll: true}));
 
   function fail(text, detail) {
     if (!error.hidden) return;
+    finished = true;
+    stop();
     if (detail) console.error(detail);
     window.isekaiOpening?.done();
     splash.hidden = false;
@@ -21,6 +26,141 @@
     document.getElementById("message").textContent = text;
     error.hidden = false;
     retry.focus({preventScroll: true});
+  }
+
+  // The poster is the default. Unity never awaits the optional renderer.
+  function stop() {
+    clearTimeout(exitTimer);
+    clearTimeout(posterTimer);
+    checking?.disconnect();
+    splash.removeEventListener("click", enter);
+    reduced.removeEventListener?.("change", onMotion);
+    try { march?.dispose(); } catch { /* A lost graphics context must not block Unity. */ }
+    march = null;
+    party.classList.remove("moving");
+    party.textContent = "";
+  }
+  function enter() {
+    stop();
+    if (!error.hidden) return;
+    splash.hidden = true;
+    if (!canvas.inert) canvas.focus({preventScroll: true});
+  }
+  function onMotion() {
+    if (reduced.matches) finished ? enter() : stop();
+  }
+  function reveal() {
+    finished = true;
+    splash.classList.add("ready");
+    const moving = party.classList.contains("moving");
+    if (!march || reduced.matches || canvas.inert || (!moving && performance.now() >= 1200)) return enter();
+    splash.addEventListener("click", enter, {once: true});
+    exitTimer = setTimeout(enter, 830);
+    // A fast cached Unity start can race the first worker frame. A late
+    // salute can use this transition, but must never restart its deadline.
+    if (moving) salute();
+    else posterTimer = setTimeout(enter, 175);
+  }
+  function salute() {
+    clearTimeout(posterTimer);
+    try { march.finish(); } catch { enter(); }
+  }
+
+  function startMarch() {
+    if (document.documentElement.classList.contains("checking")) return;
+    checking.disconnect();
+    if (finished || canvas.inert || document.body.classList.contains("choosing") ||
+        reduced.matches || !window.DecompressionStream || !window.createImageBitmap) return;
+    reduced.addEventListener?.("change", onMotion);
+    const resolution = () => Math.round(party.clientWidth * Math.min(2, devicePixelRatio || 1));
+    const title = splash.querySelector(".title");
+    const titleY = () => {
+      const panel = party.getBoundingClientRect(), text = title.getBoundingClientRect();
+      return (panel.bottom - text.top - text.height / 2) * 1734 / panel.height;
+    };
+    const surface = () => {
+      const c = document.createElement("canvas");
+      c.width = resolution();
+      c.height = Math.round(c.width * 1734 / 780);
+      party.textContent = "";
+      party.appendChild(c);
+      return c;
+    };
+    const abort = new AbortController();
+    let worker, renderer, observer;
+    const ready = () => {
+      if (abort.signal.aborted) return;
+      party.classList.add("moving");
+      if (finished) return salute();
+      if (window.ResizeObserver) {
+        observer = new ResizeObserver(() => {
+          if (worker) worker.postMessage({width: resolution(), titleY: titleY()});
+          else renderer?.resize(resolution(), titleY());
+        });
+        observer.observe(splash);
+      }
+    };
+    const failed = () => {
+      if (!abort.signal.aborted) finished ? enter() : stop();
+    };
+    const script = file => new Promise((resolve, reject) => {
+      const tag = document.createElement("script");
+      tag.fetchPriority = "low";
+      tag.onload = resolve;
+      tag.onerror = reject;
+      tag.src = "Arrival/" + file;
+      document.head.appendChild(tag);
+    });
+    march = {
+      finish() {
+        if (worker) worker.postMessage("finish");
+        else renderer.finish();
+      },
+      dispose() {
+        abort.abort();
+        observer?.disconnect();
+        if (worker) {
+          if (party.classList.contains("moving")) worker.postMessage("dispose");
+          else worker.terminate();
+        }
+        renderer?.dispose();
+      }
+    };
+    async function mainThread() {
+      observer?.disconnect();
+      party.classList.remove("moving");
+      worker?.terminate();
+      worker = null;
+      if (finished || abort.signal.aborted) return;
+      try {
+        await Promise.all([script("spine-webgl.min.js"), script("march.js?v=2")]);
+        if (abort.signal.aborted) return;
+        renderer = await window.createMarch(surface(), "Arrival/", abort.signal);
+        if (abort.signal.aborted) return renderer.dispose();
+        renderer.resize(resolution(), titleY());
+        renderer.run(Math.max(0, 1200 - performance.now()), failed);
+        ready();
+      } catch { failed(); }
+    }
+    if (window.Worker && HTMLCanvasElement.prototype.transferControlToOffscreen) {
+      try {
+        worker = new Worker("Arrival/march.js?v=2");
+        worker.onerror = event => {
+          event.preventDefault();
+          if (party.classList.contains("moving")) failed();
+          else mainThread();
+        };
+        worker.onmessage = ({data}) => {
+          if (data === "ready") ready();
+          else if (data === "unsupported") mainThread();
+          else failed();
+        };
+        const offscreen = surface().transferControlToOffscreen();
+        worker.postMessage({canvas: offscreen, titleY: titleY(), delay: Math.max(0, 1200 - performance.now())}, [offscreen]);
+        return;
+      } catch { /* Some browsers expose OffscreenCanvas without worker WebGL. */ }
+    }
+    mainThread();
   }
   if (location.protocol === "file:") {
     retry.hidden = true;
@@ -80,12 +220,14 @@
       window.addEventListener("resize", resize);
       if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
       window.isekaiOpening?.loaded();
-      if (!canvas.inert) canvas.focus({preventScroll: true});
-      splash.classList.add("ready");
-      setTimeout(() => { if (error.hidden) splash.hidden = true; }, 260);
+      reveal();
     } catch (cause) {
       fail("启动失败，请检查网络和游戏文件后重试。", cause);
     }
   };
   document.head.appendChild(loader);
+  checking = new MutationObserver(startMarch);
+  checking.observe(document.documentElement, {attributes: true, attributeFilter: ["class"]});
+  startMarch();
+  window.addEventListener("pagehide", () => finished ? enter() : stop(), {once: true});
 })();
