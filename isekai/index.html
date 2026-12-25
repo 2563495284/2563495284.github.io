@@ -7,13 +7,13 @@
   <title>异世界</title>
   <link rel="preload" href="Arrival/Opening.woff" as="font" type="font/woff" crossorigin fetchpriority="high">
   <link rel="preload" href="Arrival/OpeningRoute.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="Build/7e5f1c8a5da95e67f4af8ee934d5abf1.loader.js" as="script">
+  <link rel="preload" href="Build/2ce22970bb57abf2d68279454f931287.loader.js" as="script">
   <script>
     // Hold the animated loading artwork until we know a saved game may exist.
     document.documentElement.classList.add("checking");
     // Start first-visit transfers before the script and stylesheet round trips.
     // Once Unity has cached a file, let its persistent cache serve it directly.
-    for (const file of ["3172a94dc25c8a7434ad5e7e4447c9d8.data.unityweb", "f2789480466e77b86a82c4b934b596db.wasm.unityweb", "0634fdbeafbd31b35e77a400470aa91b.framework.js.unityweb"]) {
+    for (const file of ["1ce3ef68471ad09bb78e76ba88d904f2.data.unityweb", "f8d68f96fa3bdb747a690bda99268b14.wasm.unityweb", "fe031dd07c3bd7e3366873cd3fb750cd.framework.js.unityweb"]) {
       try {
         if (localStorage.getItem("isekai:loaded:" + file.split(".")[1]) === file) continue;
       } catch { /* Storage can be disabled in private windows. */ }
@@ -185,8 +185,8 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 </style>
   <script defer src="Arrival/arrival.js?v=6"
           onerror="window.arrivalUnavailable = true"
-          data-loader="7e5f1c8a5da95e67f4af8ee934d5abf1.loader.js" data-framework="0634fdbeafbd31b35e77a400470aa91b.framework.js.unityweb"
-          data-wasm="f2789480466e77b86a82c4b934b596db.wasm.unityweb" data-assets="3172a94dc25c8a7434ad5e7e4447c9d8.data.unityweb"
+          data-loader="2ce22970bb57abf2d68279454f931287.loader.js" data-framework="fe031dd07c3bd7e3366873cd3fb750cd.framework.js.unityweb"
+          data-wasm="f8d68f96fa3bdb747a690bda99268b14.wasm.unityweb" data-assets="1ce3ef68471ad09bb78e76ba88d904f2.data.unityweb"
           data-version="1.0"></script>
 </head>
 <body>
