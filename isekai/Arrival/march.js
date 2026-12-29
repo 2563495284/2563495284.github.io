@@ -56,7 +56,8 @@
   async function createMarch(canvas, base, signal) {
     const resources = ["SunlitMeadow", "Far1", "Arch", "Path", "Banks", ...party.map(p => p.name)];
     async function request(file) {
-      const response = await fetch(base + file, {priority: "low", signal});
+      const refreshed = file === "SunlitMeadow.webp" || file === "Path.webp" || file === "Party.bin";
+      const response = await fetch(base + file + (refreshed ? "?v=3" : ""), {priority: "low", signal});
       if (!response.ok) throw new Error(file);
       return response;
     }

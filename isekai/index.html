@@ -7,13 +7,13 @@
   <title>异世界</title>
   <link rel="preload" href="Arrival/Opening.woff" as="font" type="font/woff" crossorigin fetchpriority="high">
   <link rel="preload" href="Arrival/OpeningRoute.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="Build/25078b59444b30653cd2e1f73aebfda0.loader.js" as="script">
+  <link rel="preload" href="Build/3108a3eb89b50d3ee323ebfa2f8caad9.loader.js" as="script">
   <script>
     // Hold the animated loading artwork until we know a saved game may exist.
     document.documentElement.classList.add("checking");
     // Start first-visit transfers before the script and stylesheet round trips.
     // Once Unity has cached a file, let its persistent cache serve it directly.
-    for (const file of ["503bc6820023aa7a0b0dd766fdc52df9.data.unityweb", "c0141a798a1605e727dce2e9a29e3287.wasm.unityweb", "9a100f8babd545601aec57520d048871.framework.js.unityweb"]) {
+    for (const file of ["d6dc941bb7f69c3219a5242f965e8939.data.unityweb", "2f03cbb80f4e5742f1e2c9254f30fcf7.wasm.unityweb", "239bb30b682951b514c0c373e3675da6.framework.js.unityweb"]) {
       try {
         if (localStorage.getItem("isekai:loaded:" + file.split(".")[1]) === file) continue;
       } catch { /* Storage can be disabled in private windows. */ }
@@ -53,7 +53,7 @@ body::before {
   content: "";
   position: fixed;
   inset: -30px;
-  background: linear-gradient(#10263ab5, #0a2033d9), url(Arrival/SunlitMeadow.webp) center / cover;
+  background: linear-gradient(#10263ab5, #0a2033d9), url(Arrival/SunlitMeadow.webp?v=3) center / cover;
   filter: blur(12px);
 }
 main {
@@ -80,7 +80,7 @@ canvas { display: block; outline: none; touch-action: none; -webkit-touch-callou
   transform: translateY(-70.24%);
   width: 100%;
   aspect-ratio: 780 / 1734;
-  background: url(Arrival/Party.webp) center / cover no-repeat;
+  background: url(Arrival/Party.webp?v=3) center / cover no-repeat;
   pointer-events: none;
 }
 .party:not(.moving) canvas { opacity: 0; }
@@ -183,10 +183,10 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   #arrival.ready, #arrival.ready::after { animation: none; }
 }
 </style>
-  <script defer src="Arrival/arrival.js?v=6"
+  <script defer src="Arrival/arrival.js?v=7"
           onerror="window.arrivalUnavailable = true"
-          data-loader="25078b59444b30653cd2e1f73aebfda0.loader.js" data-framework="9a100f8babd545601aec57520d048871.framework.js.unityweb"
-          data-wasm="c0141a798a1605e727dce2e9a29e3287.wasm.unityweb" data-assets="503bc6820023aa7a0b0dd766fdc52df9.data.unityweb"
+          data-loader="3108a3eb89b50d3ee323ebfa2f8caad9.loader.js" data-framework="239bb30b682951b514c0c373e3675da6.framework.js.unityweb"
+          data-wasm="2f03cbb80f4e5742f1e2c9254f30fcf7.wasm.unityweb" data-assets="d6dc941bb7f69c3219a5242f965e8939.data.unityweb"
           data-version="1.0"></script>
 </head>
 <body>
