@@ -133,7 +133,7 @@
       worker = null;
       if (finished || abort.signal.aborted) return;
       try {
-        await Promise.all([script("spine-webgl.min.js"), script("march.js?v=4")]);
+        await Promise.all([script("spine-webgl.min.js"), script("march.js?v=12")]);
         if (abort.signal.aborted) return;
         renderer = await window.createMarch(surface(), "Arrival/", abort.signal);
         if (abort.signal.aborted) return renderer.dispose();
@@ -144,7 +144,7 @@
     }
     if (window.Worker && HTMLCanvasElement.prototype.transferControlToOffscreen) {
       try {
-        worker = new Worker("Arrival/march.js?v=4");
+        worker = new Worker("Arrival/march.js?v=12");
         worker.onerror = event => {
           event.preventDefault();
           if (party.classList.contains("moving")) failed();

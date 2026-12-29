@@ -2,12 +2,11 @@
 // World units are 780 across, with +Y up. The HUD stays in the HTML layer.
 (() => {
   const width = 780, height = 1734, scale = .42, speed = 680 * scale;
-  // Foot speed is stride / .8 s. The two ranged strides are twice PaintedStep
-  // in tools/spine/ranged.py, converted from 360 to 1024 units of standing height.
+  // The road owns travel speed. Convert distance to each rig’s cycle below.
   const party = [
-    {name: "Hunter", x: 137, y: 536, size: scale, foot: 150 * 1024 / 360 / .4, phase: .25},
-    {name: "Warrior", x: 592, y: 516, size: scale, foot: 680, phase: 0},
-    {name: "Mage", x: 350, y: 500, size: scale * 86 / 90, foot: 1024, phase: .105}
+    {name: "Hunter", x: 137, y: 536, size: scale, phase: .25},
+    {name: "Warrior", x: 592, y: 516, size: scale, phase: 0},
+    {name: "Mage", x: 350, y: 500, size: scale * 86 / 90, phase: .105}
   ];
   const smooth = (t, start, end) => {
     const f = Math.max(0, Math.min(1, (t - start) / (end - start)));
@@ -56,8 +55,10 @@
   async function createMarch(canvas, base, signal) {
     const resources = ["SunlitMeadow", "Far1", "Arch", "Path", "Banks", ...party.map(p => p.name)];
     async function request(file) {
-      // Keep the repacked Hunter atlas and its texture on the same cache revision.
-      const revision = file === "Party.bin" || file === "Hunter.webp" ? "?v=4" :
+      // Slot tints live in Party.bin and can change independently of the atlases.
+      const revision = file === "Party.bin" ? "?v=12" :
+        file === "Warrior.webp" ? "?v=8" :
+        ["Mage.webp", "Hunter.webp"].includes(file) ? "?v=6" :
         file === "SunlitMeadow.webp" || file === "Path.webp" ? "?v=3" : "";
       const response = await fetch(base + file + revision, {priority: "low", signal});
       if (!response.ok) throw new Error(file);
@@ -111,7 +112,10 @@
         // ranged rigs the torso is also the leg parent. Delay those tracks
         // until the road is stationary so lifting an arm cannot drag a foot.
         const salute = data.findAnimation(p.name === "Mage" ? "cast" : "victory");
-        const actor = {...p, k, idle: data.findAnimation("idle"), walk: data.findAnimation("walk"), salute};
+        const walk = data.findAnimation("walk");
+        if (!(walk?.duration > 0 && rig.walkStride > 0)) throw new Error("Invalid gait for " + p.name);
+        const secondsPerUnit = walk.duration / (rig.walkStride * p.size);
+        const actor = {...p, k, idle: data.findAnimation("idle"), walk, salute, secondsPerUnit};
         if (p.name !== "Warrior") {
           const lower = [], upper = [];
           for (const track of salute.timelines) {
@@ -196,20 +200,28 @@
         renderer.batcher.draw(textures.gear, quad, triangles);
       }
     }
-    function stride(k, name, time, amount) {
+    function stride(k, name, time, duration, amount) {
       // Transfer weight through the shoulders. Elbows and wrists trail by a
       // few frames. Use the stride itself as the clock, including braking.
-      const phase = time * 2 * Math.PI / .8;
+      const phase = time * 2 * Math.PI / duration;
       const swing = Math.sin(phase), load = Math.sin(2 * phase - .7);
       const turn = (bone, degrees) => k.findBone(bone).pose.rotation += degrees * amount;
       if (name === "Warrior") {
-        // The spine sits above both leg IK chains, so the planted boot stays put.
-        turn("WalkSpine", -1.25 - 1.5 * swing + .65 * load);
-        turn("WalkNeck", .95 + 1.05 * Math.sin(phase - .55) - 1.15 * Math.sin(2 * phase - 1.6));
-        turn("WalkArm", -3.5 * swing);
-        turn("WalkForearm", 4.3 * Math.sin(phase - .5));
-        turn("WalkHand", 2.1 - 2.6 * Math.sin(phase - 1));
-        turn("WalkFarForearm", 4 * Math.sin(phase - .8));
+        // Match SpineSkin.SteadyStride at full speed. Blend the correction
+        // out before the salute, keeping both ankle targets on the road.
+        const hip = k.findBone("WalkHip").pose, back = k.findBone("WalkSpine").pose;
+        const neck = k.findBone("WalkNeck");
+        back.x += (-16 - hip.x) * .60 * amount;
+        back.y += (498 - hip.y) * .58 * amount;
+        back.rotation += (-3.1 - back.rotation) * .60 * amount;
+        neck.pose.y += (neck.data.setupPose.y - neck.pose.y) * .56 * amount;
+        neck.pose.rotation += (2.35 - neck.pose.rotation) * .60 * amount;
+        turn("WalkForearm", 5.6 * Math.cos(phase - .16));
+        turn("WalkSword", 3.4 * Math.sin(phase - .3));
+        turn("WalkFarForearm", 7 * Math.sin(phase - .8) - 5);
+        turn("WalkCape3", 3.2 * Math.sin(2 * phase - 1.25));
+        turn("WalkCape4", 4.5 * Math.sin(2 * phase - 1.98));
+        turn("WalkCape5", 6 * Math.sin(2 * phase - 2.6));
       } else if (name === "Hunter") {
         // The hood turns ahead of the body. Let the bow settle in the far hand
         // while the free shoulder swings, without changing the leg parent.
@@ -228,9 +240,9 @@
       idle.apply(k, -1, age, true, null, 1, S.MixFrom.setup, false, false, false);
       const weight = smooth(walking, 0, .22) * (1 - smooth(stopping, .35, .70));
       if (weight > 0) {
-        const t = p.phase + distance / (p.foot * p.size);
+        const t = p.phase + distance * p.secondsPerUnit;
         walk.apply(k, -1, t, true, null, weight, S.MixFrom.current, false, false, false);
-        stride(k, name, t, weight * (1 - smooth(stopping, .12, .35)));
+        stride(k, name, t, walk.duration, weight * (1 - smooth(stopping, .12, .35)));
       }
       // Take the sword through the crouch and the rebound instead of freezing
       // at its highest key. The scout looks up first, then the staff catches up.
