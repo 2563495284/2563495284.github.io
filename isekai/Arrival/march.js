@@ -56,8 +56,10 @@
   async function createMarch(canvas, base, signal) {
     const resources = ["SunlitMeadow", "Far1", "Arch", "Path", "Banks", ...party.map(p => p.name)];
     async function request(file) {
-      const refreshed = file === "SunlitMeadow.webp" || file === "Path.webp" || file === "Party.bin";
-      const response = await fetch(base + file + (refreshed ? "?v=3" : ""), {priority: "low", signal});
+      // Keep the repacked Hunter atlas and its texture on the same cache revision.
+      const revision = file === "Party.bin" || file === "Hunter.webp" ? "?v=4" :
+        file === "SunlitMeadow.webp" || file === "Path.webp" ? "?v=3" : "";
+      const response = await fetch(base + file + revision, {priority: "low", signal});
       if (!response.ok) throw new Error(file);
       return response;
     }

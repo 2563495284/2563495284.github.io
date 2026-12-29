@@ -7,13 +7,13 @@
   <title>异世界</title>
   <link rel="preload" href="Arrival/Opening.woff" as="font" type="font/woff" crossorigin fetchpriority="high">
   <link rel="preload" href="Arrival/OpeningRoute.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="Build/524ec1e6d16939c790b26c6a9570a2b6.loader.js" as="script">
+  <link rel="preload" href="Build/6f5eb404c1e4ea91a3a298e898700d30.loader.js" as="script">
   <script>
     // Hold the animated loading artwork until we know a saved game may exist.
     document.documentElement.classList.add("checking");
     // Start first-visit transfers before the script and stylesheet round trips.
     // Once Unity has cached a file, let its persistent cache serve it directly.
-    for (const file of ["b1e7ed7c49f2e833428a967f0f8b3c89.data.unityweb", "fb096d99d3b3577be5a0cff7f58b6266.wasm.unityweb", "5a547482453906792d942e311efeaa8a.framework.js.unityweb"]) {
+    for (const file of ["63765bca7cdf4d64106db940c5452dc4.data.unityweb", "728c7f66328ceb2d1d5067f88e0b6abc.wasm.unityweb", "76ce534ee8ba4aaed9f8381c0271b688.framework.js.unityweb"]) {
       try {
         if (localStorage.getItem("isekai:loaded:" + file.split(".")[1]) === file) continue;
       } catch { /* Storage can be disabled in private windows. */ }
@@ -80,7 +80,7 @@ canvas { display: block; outline: none; touch-action: none; -webkit-touch-callou
   transform: translateY(-70.24%);
   width: 100%;
   aspect-ratio: 780 / 1734;
-  background: url(Arrival/Party.webp?v=3) center / cover no-repeat;
+  background: url(Arrival/Party.webp?v=4) center / cover no-repeat;
   pointer-events: none;
 }
 .party:not(.moving) canvas { opacity: 0; }
@@ -183,10 +183,10 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   #arrival.ready, #arrival.ready::after { animation: none; }
 }
 </style>
-  <script defer src="Arrival/arrival.js?v=7"
+  <script defer src="Arrival/arrival.js?v=8"
           onerror="window.arrivalUnavailable = true"
-          data-loader="524ec1e6d16939c790b26c6a9570a2b6.loader.js" data-framework="5a547482453906792d942e311efeaa8a.framework.js.unityweb"
-          data-wasm="fb096d99d3b3577be5a0cff7f58b6266.wasm.unityweb" data-assets="b1e7ed7c49f2e833428a967f0f8b3c89.data.unityweb"
+          data-loader="6f5eb404c1e4ea91a3a298e898700d30.loader.js" data-framework="76ce534ee8ba4aaed9f8381c0271b688.framework.js.unityweb"
+          data-wasm="728c7f66328ceb2d1d5067f88e0b6abc.wasm.unityweb" data-assets="63765bca7cdf4d64106db940c5452dc4.data.unityweb"
           data-version="1.0"></script>
 </head>
 <body>
