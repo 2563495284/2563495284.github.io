@@ -7,13 +7,13 @@
   <title>异世界</title>
   <link rel="preload" href="Arrival/Opening.woff" as="font" type="font/woff" crossorigin fetchpriority="high">
   <link rel="preload" href="Arrival/OpeningRoute.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="Build/8462d671d0da7d5a5835e655556edd82.loader.js" as="script">
+  <link rel="preload" href="Build/8057537f865fe9efbede7088f8fa4c3c.loader.js" as="script">
   <script>
     // Hold the animated loading artwork until we know a saved game may exist.
     document.documentElement.classList.add("checking");
     // Start first-visit transfers before the script and stylesheet round trips.
     // Once Unity has cached a file, let its persistent cache serve it directly.
-    for (const file of ["9a33af902eb115073910b50210600838.data.unityweb", "c03b223e07fc19fa2585293d0dd46cc7.wasm.unityweb", "d40f23d4fa5c76d5494505931da739f9.framework.js.unityweb"]) {
+    for (const file of ["bd674eaeb4856ad8b62ea93f85a85600.data.unityweb", "823726689b0705278ed9dc4b41d51937.wasm.unityweb", "d40f23d4fa5c76d5494505931da739f9.framework.js.unityweb"]) {
       try {
         if (localStorage.getItem("isekai:loaded:" + file.split(".")[1]) === file) continue;
       } catch { /* Storage can be disabled in private windows. */ }
@@ -185,8 +185,8 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 </style>
   <script defer src="Arrival/arrival.js?v=16"
           onerror="window.arrivalUnavailable = true"
-          data-loader="8462d671d0da7d5a5835e655556edd82.loader.js" data-framework="d40f23d4fa5c76d5494505931da739f9.framework.js.unityweb"
-          data-wasm="c03b223e07fc19fa2585293d0dd46cc7.wasm.unityweb" data-assets="9a33af902eb115073910b50210600838.data.unityweb"
+          data-loader="8057537f865fe9efbede7088f8fa4c3c.loader.js" data-framework="d40f23d4fa5c76d5494505931da739f9.framework.js.unityweb"
+          data-wasm="823726689b0705278ed9dc4b41d51937.wasm.unityweb" data-assets="bd674eaeb4856ad8b62ea93f85a85600.data.unityweb"
           data-version="1.0"></script>
 </head>
 <body>
