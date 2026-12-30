@@ -56,7 +56,7 @@
     const resources = ["SunlitMeadow", "Far1", "Arch", "Path", "Banks", ...party.map(p => p.name)];
     async function request(file) {
       // Slot tints live in Party.bin and can change independently of the atlases.
-      const revision = file === "Party.bin" ? "?v=12" :
+      const revision = file === "Party.bin" ? "?v=13" :
         file === "Warrior.webp" ? "?v=8" :
         ["Mage.webp", "Hunter.webp"].includes(file) ? "?v=6" :
         file === "SunlitMeadow.webp" || file === "Path.webp" ? "?v=3" : "";

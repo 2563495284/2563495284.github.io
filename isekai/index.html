@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#152938">
   <title>异世界</title>
-  <link rel="preload" href="Arrival/Opening.woff" as="font" type="font/woff" crossorigin fetchpriority="high">
-  <link rel="preload" href="Arrival/OpeningRoute.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="Build/7e76bde8dbaeed48c16532b0447b711c.loader.js" as="script">
+  <link rel="preload" href="Arrival/Opening.woff?v=2" as="font" type="font/woff" crossorigin fetchpriority="high">
+  <link rel="preload" href="Build/df2454d9b263d6820652f87dc1539109.loader.js" as="script">
   <script>
     // Hold the animated loading artwork until we know a saved game may exist.
     document.documentElement.classList.add("checking");
     // Start first-visit transfers before the script and stylesheet round trips.
     // Once Unity has cached a file, let its persistent cache serve it directly.
-    for (const file of ["a180d6b4dec44310f5171ef295575a09.data.unityweb", "9e2b99dc24dde154702946489838c16f.wasm.unityweb", "e12e7d5010d9b818d6fa4b27b3a4a34f.framework.js.unityweb"]) {
+    for (const file of ["0a3b72a197d6a8e8b72d53085ac8ef3e.data.unityweb", "4170711425cbc9d955cda1006237b647.wasm.unityweb", "18c4b9fa09e8fbcaa3663bf5dab83035.framework.js.unityweb"]) {
       try {
         if (localStorage.getItem("isekai:loaded:" + file.split(".")[1]) === file) continue;
       } catch { /* Storage can be disabled in private windows. */ }
@@ -28,7 +27,7 @@
   <link rel="icon" type="image/webp" href="Arrival/WarriorPortrait.webp">
   <style>@font-face {
   font-family: Journey;
-  src: url(Arrival/Journey.woff) format("woff");
+  src: url(Arrival/Opening.woff?v=2) format("woff");
   font-weight: 600;
   font-display: swap;
 }
@@ -49,12 +48,14 @@ body {
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-body::before {
-  content: "";
-  position: fixed;
-  inset: -30px;
-  background: linear-gradient(#10263ab5, #0a2033d9), url(Arrival/SunlitMeadow.webp?v=3) center / cover;
-  filter: blur(12px);
+@media (min-aspect-ratio: 3/5), (max-aspect-ratio: 4/9) {
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -30px;
+    background: linear-gradient(#10263ab5, #0a2033d9), url(Arrival/SunlitMeadow.webp?v=3) center / cover;
+    filter: blur(12px);
+  }
 }
 main {
   position: relative;
@@ -72,8 +73,11 @@ main {
 }
 canvas, #arrival, .veil { position: absolute; inset: 0; width: 100%; height: 100%; }
 canvas { display: block; outline: none; touch-action: none; -webkit-touch-callout: none; }
-#arrival { touch-action: none; -webkit-touch-callout: none; }
-#arrival { background: linear-gradient(#86c7f5, #fff4de 60%, #142d3c); }
+#arrival {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  background: linear-gradient(#86c7f5, #fff4de 60%, #142d3c);
+}
 .party {
   position: absolute;
   top: 69.5%;
@@ -84,24 +88,21 @@ canvas { display: block; outline: none; touch-action: none; -webkit-touch-callou
   pointer-events: none;
 }
 .party:not(.moving) canvas { opacity: 0; }
-#arrival.ready { animation: enter .83s both; }
-#arrival.ready::after {
+.party::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: #fffaed;
-  animation: sunlight .83s both;
+  background: radial-gradient(ellipse 72% 23% at 50% 22%, #fff2d7ac, #fffdfa00),
+    linear-gradient(115deg, transparent 17%, #fff4cc38 20%, transparent 28% 32%, #ffefc633 33%, transparent 38%);
 }
-@keyframes sunlight { 0%, 70% { opacity: 0; } 84%, 100% { opacity: 1; } }
-@keyframes enter { 0%, 84% { opacity: 1; } 100% { opacity: 0; } }
 .title {
   position: absolute;
-  inset: 10% 11% auto;
+  inset: 9% 7% auto;
   aspect-ratio: 336/136;
-  color: #935738;
-  filter: drop-shadow(0 0 .6cqw #fff5dc);
+  color: #a76827;
+  filter: drop-shadow(0 0 1.2cqw #fff5dc);
 }
-.title svg { display: block; width: 100%; }
+.title svg { display: block; width: 100%; filter: drop-shadow(0 .28cqw 0 #fff7d0); }
 h1 {
   position: absolute;
   margin: 0;
@@ -109,13 +110,15 @@ h1 {
   width: 100%;
   transform: translateY(-50%);
   text-align: center;
-  font-size: 12.6cqw;
+  font-size: 14.5cqw;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: .12em;
   text-indent: .12em;
-  color: #1d3d50;
-  text-shadow: 0 .32cqw 0 #ffedc2, 0 .57cqw 0 #ac7748;
+  color: #193848;
+  -webkit-text-stroke: .36cqw #fff5cf;
+  paint-order: stroke fill;
+  text-shadow: 0 .55cqw 0 #ac7748, 0 .75cqw 1cqw #6d562875;
 }
 .veil { background: linear-gradient(transparent 72%, #142d3c59 76%, #102c3d 81%, #0c2334 100%); }
 /* The animated scene paints the dark wash underneath the falling equipment. */
@@ -125,38 +128,84 @@ h1 {
   fill: #4a5f77;
   opacity: .72;
 }
-#loading { position: absolute; inset: auto 14% 8%; }
-.track {
-  border: 1px solid #c89353;
-  border-radius: 1em;
-  height: clamp(7px, 1.8cqw, 12px);
-  background: #091c2d;
-  box-shadow: 0 0 0 2px #0003;
+#loading {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 5cqw 11cqw 14cqw;
+  color: #fff2ce;
+  pointer-events: none;
 }
+.choosing #loading {
+  padding: 4.4cqw 10cqw 2.8cqw;
+  background: linear-gradient(#304e4c, #203939);
+  box-shadow: 0 -.35cqw #f9de9a, 0 -.65cqw #826337, 0 -2cqw 5cqw #503d2626;
+}
+.track {
+  position: relative;
+  height: 1.35cqw;
+  border-radius: 1em;
+  background: #10232a;
+  box-shadow: 0 0 0 .32cqw #112632, 0 0 0 .55cqw #b99254;
+}
+.track::before, .track::after {
+  content: "";
+  position: absolute;
+  width: 1.9cqw;
+  height: 1.9cqw;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #ebc57f;
+  box-shadow: 0 0 0 .4cqw #735639, 0 0 0 .7cqw #e8c687;
+}
+.track::after { left: 100%; }
 #fill {
   width: 0;
   height: 100%;
   position: relative;
-  background: linear-gradient(#fff6ce, #fcd077 45%, #e79d44);
+  z-index: 1;
+  background: linear-gradient(90deg, #db9842, #ffd77a 70%, #fff6d2);
+  box-shadow: 0 0 2cqw #f9cb6659;
   border-radius: 1em;
   transition: width .15s ease-out;
 }
-#fill::after {
-  content: "";
+#fill svg {
   position: absolute;
-  width: 2.3cqw;
-  height: 2.3cqw;
+  width: 6.6cqw;
   top: 50%;
-  right: 0;
-  transform: translate(50%, -50%) rotate(45deg);
-  background: #fff9dc;
-  border: 1px solid #f6bf68;
-  box-shadow: 0 0 2cqw #ffc066;
+  left: 100%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 1.25cqw #ffc56b9e);
 }
-.line { text-align: center; margin-top: 3cqw; font-size: clamp(14px, 3.8cqw, 28px); letter-spacing: .08em; }
-#percent { margin-inline-start: .45em; }
+.line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3cqw;
+  margin-top: 3.2cqw;
+  font-size: 4cqw;
+  line-height: 1.35;
+  letter-spacing: .1em;
+  text-shadow: 0 .3cqw .7cqw #07161e;
+}
+#percent { color: #ffda89; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+#percent:empty { display: none; }
+/* Unity may not know a total until all three responses have started. */
+.track:not([aria-valuenow]) #fill { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .track:not([aria-valuenow]) {
+    background: linear-gradient(100deg, #10232a 34%, #ffd580 50%, #10232a 66%) 100% / 300% 100%;
+    animation: glint 1.6s ease-in-out infinite;
+  }
+  @keyframes glint { to { background-position: 0; } }
+  #fill svg { animation: compass 4s ease-in-out infinite; }
+  @keyframes compass {
+    0%, 65% { transform: translate(-50%, -50%) rotate(0); }
+    100% { transform: translate(-50%, -50%) rotate(90deg); }
+  }
+}
 #error, noscript {
   position: absolute;
+  z-index: 2;
   inset: auto 0 0;
   text-align: center;
   padding: 14cqw 7cqw 8cqw;
@@ -180,14 +229,8 @@ button:active { filter: brightness(.92); }
 button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   #fill { transition: none; }
-  #arrival.ready, #arrival.ready::after { animation: none; }
 }
 </style>
-  <script defer src="Arrival/arrival.js?v=17"
-          onerror="window.arrivalUnavailable = true"
-          data-loader="7e76bde8dbaeed48c16532b0447b711c.loader.js" data-framework="e12e7d5010d9b818d6fa4b27b3a4a34f.framework.js.unityweb"
-          data-wasm="9e2b99dc24dde154702946489838c16f.wasm.unityweb" data-assets="a180d6b4dec44310f5171ef295575a09.data.unityweb"
-          data-version="1.0"></script>
 </head>
 <body>
   <main>
@@ -212,10 +255,6 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
         <h1>异世界</h1>
       </div>
       <div class="veil"></div>
-      <div id="loading">
-        <div class="track" role="progressbar" aria-label="游戏加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
-        <div class="line"><span id="phase">正在载入</span> <span id="percent">0%</span></div>
-      </div>
       <div id="error" role="alert" hidden>
         <p id="message"></p>
         <button type="button">重新加载</button>
@@ -224,29 +263,24 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
     </section>
     <section id="opening" hidden>
 <style>
-@font-face {
-  font-family: Opening;
-  src: url(Arrival/Opening.woff) format("woff");
-  font-weight: 600;
-  font-display: swap;
-}
 .checking #arrival .party, .choosing #arrival { display: none; }
 #opening {
   --pine: #415853;
   --gold: #ad7732;
   --paper: #faf6ef;
   --rim: inset 0 0 0 .27cqw #705b4f59, 0 1.4cqw 3cqw #47392735;
-  --title: Opening, "Songti SC", STSong, serif;
+  --title: Journey, "Songti SC", STSong, serif;
   --route: url(Arrival/OpeningRoute.webp);
   position: absolute;
   inset: 0;
   display: grid;
   align-content: center;
+  padding-bottom: 18cqw;
   justify-items: center;
   background: linear-gradient(#fff8e8a8, #fff9e7c4), var(--route) center/cover #eee3ce;
   color: #394558;
   text-align: center;
-  font: 400 3.45cqw/1.4 "PingFang SC", "Microsoft YaHei", Opening, sans-serif;
+  font: 400 3.45cqw/1.4 "PingFang SC", "Microsoft YaHei", Journey, sans-serif;
   touch-action: none;
   -webkit-touch-callout: none;
 }
@@ -263,14 +297,14 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   background: none;
 }
 #opening button:focus-visible { outline: .6cqw solid #215e82; outline-offset: .5cqw; }
-#opening .opening-rose { width: 33cqw; height: 12cqw; margin-top: 2cqw; }
+#opening .opening-rose { width: 30cqw; height: 11cqw; }
 #opening h2, #opening .opening-divider {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 3cqw;
   color: #303b50;
-  margin: 1cqw 0 6.8cqw;
+  margin: 1cqw 0 5cqw;
   font: 600 6.4cqw/1.25 var(--title);
   text-shadow: 0 0 1cqw white, 0 .25cqw .15cqw #fff7e3;
 }
@@ -289,16 +323,17 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   text-align: left;
   position: relative;
   width: 89cqw;
-  height: 31.45cqw;
+  height: 30cqw;
   padding: 0 3.4cqw;
   border-radius: 3.15cqw;
   box-shadow: var(--rim);
   background: #f8f4ed;
 }
-#opening [data-level] + [data-level] { margin-top: 3.55cqw; }
+#opening [data-level] + [data-level] { margin-top: 3cqw; }
 #opening [data-level][aria-pressed=true], #opening .opening-item[aria-pressed=true] {
-  background: #fff5d8;
-  box-shadow: 0 0 0 .52cqw var(--gold), var(--rim);
+  background: linear-gradient(105deg, #fffae6, #fff2cd);
+  box-shadow: 0 0 0 .52cqw var(--gold), inset 0 0 0 .72cqw #fffaf0,
+    inset 0 0 0 .94cqw #d7b673, 0 1.4cqw 3cqw #47392735;
 }
 #opening .opening-medal {
   position: relative;
@@ -343,13 +378,15 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   justify-content: space-evenly;
   width: 64cqw;
   height: 14cqw;
-  margin: 8cqw auto 3cqw;
+  margin: 5.5cqw auto 2.25cqw;
   color: var(--paper);
-  background: var(--pine);
+  background: linear-gradient(#44605b, #304a47);
+  box-shadow: inset 0 0 0 .6cqw #354d49, inset 0 0 0 .85cqw #e4c38299, 0 1cqw 2cqw #52351635;
   border: .32cqw solid #c79c55;
   border-radius: 2.2cqw;
   font-size: 5.1cqw;
-  font-weight: 500;
+  font-weight: 600;
+  font-family: var(--title);
 }
 #opening #opening-start::before, #opening #opening-start::after {
   content: "";
@@ -358,16 +395,16 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   background: linear-gradient(90deg, #f4dfab, transparent) center/100% .34cqw no-repeat;
 }
 #opening #opening-start::after { transform: rotate(180deg); }
-#opening .opening-lock, #opening #opening-progress {
+#opening .opening-lock {
   display: flex;
   align-items: center;
   width: max-content;
   gap: 1.8cqw;
   margin: 0 auto;
-  background: #fbf8f0ee;
+  text-shadow: 0 0 1cqw white, 0 0 2cqw white;
   border-radius: 6cqw;
   padding: 1.3cqw 3.8cqw;
-  font-size: 3.2cqw;
+  font-size: 3.35cqw;
 }
 #opening .opening-lock svg { width: 3.1cqw; height: 3.5cqw; }
 #opening #opening-gear h2 { margin-bottom: 2.5cqw; }
@@ -474,8 +511,20 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   height: 33.5cqw;
   opacity: .9;
 }
-#opening #opening-progress { margin-top: 5cqw; font-variant-numeric: tabular-nums; }
-#opening #opening-progress:enabled { background: var(--pine); color: white; padding: 2cqw 8cqw; }
+#opening #opening-progress {
+  position: absolute;
+  inset: auto 18cqw 3.5cqw;
+  height: 13cqw;
+  background: var(--pine);
+  color: var(--paper);
+  border: .32cqw solid #c79c55;
+  border-radius: 2.2cqw;
+  font-size: 5.1cqw;
+}
+@container (min-aspect-ratio: 1/2) {
+  #opening .opening-rose { height: 9.5cqw; }
+  #opening h2 { margin-bottom: 4cqw; }
+}
 </style>
 <svg class="opening-rose" aria-hidden="true" viewBox="0 0 240 88">
   <g id="opening-sprig">
@@ -528,10 +577,22 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
     <button type="button" class="opening-item" data-item="sword" aria-pressed="false" aria-label="木剑"><span>木剑</span><small>竖占两格</small></button>
     <button type="button" class="opening-item" data-item="staff" aria-pressed="false" aria-label="榛木法杖"><span>榛木法杖</span><small>竖占两格</small></button>
   </div>
-  <button type="button" id="opening-progress" disabled>正在准备地图</button>
+  <button type="button" id="opening-progress" hidden>进入地图</button>
 </div>
 </section>
 
+    <div id="loading">
+      <div class="track" role="progressbar" aria-label="游戏加载进度" aria-valuemin="0" aria-valuemax="100">
+        <div id="fill">
+          <svg viewBox="-18 -18 36 36" aria-hidden="true">
+            <circle r="12" fill="#244544" stroke="#fff0b7" stroke-width="1.5"/>
+            <path d="M0-18 4-4 18 0 4 4 0 18-4 4-18 0-4-4Z" fill="#ffd384" stroke="#996831"/>
+            <path d="M0-17V0L-4-4ZM17 0H0L4-4ZM0 17V0L4 4ZM-17 0H0L-4 4Z" fill="#fffce1"/>
+          </svg>
+        </div>
+      </div>
+      <div class="line"><span id="phase">准备旅程</span><span id="percent"></span></div>
+    </div>
   </main>
   <script>// Only the Unity player reads and writes journey files. The two draft positions
 // live in this page until the player has independently confirmed a new game.
@@ -543,7 +604,8 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   const gear = document.getElementById("opening-gear");
   const board = document.getElementById("opening-board");
   const bag = document.getElementById("opening-bag");
-  const progress = document.getElementById("opening-progress");
+  const enterMap = document.getElementById("opening-progress");
+  const loading = document.getElementById("loading");
   const items = [...bag.querySelectorAll("[data-item]")];
   const positions = new Map();
   let selected = null, drag = null, confirmed = null, ready = false, ended = false;
@@ -670,7 +732,7 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
     item.addEventListener("lostpointercapture", e => { if (drag?.id === e.pointerId) release(); });
   }
   window.addEventListener("blur", release);
-  progress.addEventListener("click", () => { if (ready && !drag) select(null); });
+  enterMap.addEventListener("click", () => { if (ready && !drag) select(null); });
 
   window.isekaiOpening = {
     state() {
@@ -679,17 +741,17 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
       return confirmed;
     },
     cell(index) { return positions.get(items[index]) ?? -1; },
-    progress(p) { progress.textContent = "正在准备地图 " + p + "%"; },
     loaded() {
       ready = true;
-      progress.textContent = "进入地图";
-      progress.disabled = false;
+      loading.hidden = opening.hidden || confirmed !== null;
+      enterMap.hidden = false;
     },
     done() {
       ended = true;
       if (opening.hidden) return;
       release();
       opening.hidden = true;
+      loading.hidden = true;
       canvas.inert = false;
       document.body.classList.remove("choosing");
       if (ready) canvas.focus({preventScroll:true});
@@ -710,15 +772,310 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
     finally { document.documentElement.classList.remove("checking"); }
   }
   showForFirstVisit();
-  document.addEventListener("DOMContentLoaded", () => {
-    if (!window.arrivalUnavailable) return;
-    window.isekaiOpening.done();
+})();
+</script>
+  <script data-loader="df2454d9b263d6820652f87dc1539109.loader.js" data-framework="18c4b9fa09e8fbcaa3663bf5dab83035.framework.js.unityweb"
+          data-wasm="4170711425cbc9d955cda1006237b647.wasm.unityweb" data-assets="0a3b72a197d6a8e8b72d53085ac8ef3e.data.unityweb"
+          data-version="1.0">(() => {
+  const files = document.currentScript.dataset;
+  const canvas = document.getElementById("unity-canvas");
+  const splash = document.getElementById("arrival");
+  const fill = document.getElementById("fill");
+  const percent = document.getElementById("percent");
+  const phase = document.getElementById("phase");
+  const error = document.getElementById("error");
+  const retry = error.querySelector("button");
+  const party = splash.querySelector(".party");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let finished = false, march, marchTimer, progress = 0;
+  retry.addEventListener("click", () => location.reload());
+  canvas.addEventListener("contextmenu", event => event.preventDefault());
+  canvas.addEventListener("pointerdown", () => canvas.focus({preventScroll: true}));
+
+  function fail(text, detail) {
+    if (!error.hidden) return;
+    finished = true;
+    stop();
+    if (detail) console.error(detail);
+    window.isekaiOpening?.done();
+    splash.hidden = false;
     document.getElementById("loading").hidden = true;
-    document.getElementById("message").textContent = "未能载入游戏，请检查网络和游戏文件后重试。";
-    const error = document.getElementById("error");
+    document.getElementById("message").textContent = text;
     error.hidden = false;
-    error.querySelector("button").addEventListener("click", () => location.reload());
-  });
+    retry.focus({preventScroll: true});
+  }
+
+  // The poster is the default. Unity never awaits the optional renderer.
+  function stop() {
+    clearTimeout(marchTimer);
+    reduced.removeEventListener?.("change", onMotion);
+    try { march?.dispose(); } catch { /* A lost graphics context must not block Unity. */ }
+    march = null;
+    party.classList.remove("moving");
+    party.textContent = "";
+  }
+  function onMotion() {
+    if (reduced.matches) stop();
+  }
+
+  // Share Unity's actual download progress between both opening screens and
+  // the returning player's poster. Don't rebuild text for every network chunk.
+  function report(value) {
+    const p = Math.min(100, Math.floor(value * 100));
+    if (p <= progress || finished) return;
+    if (progress < 90 && p >= 90 && party.classList.contains("moving")) {
+      // The salute can play during startup, but never delay a playable frame.
+      try { march.finish(); } catch { stop(); }
+    }
+    progress = p;
+    fill.style.width = percent.textContent = p + "%";
+    fill.parentElement.setAttribute("aria-valuenow", p);
+    const label = p === 100 ? "地图已就绪" : p >= 90 ? "正在展开地图" : "正在载入旅程";
+    if (phase.textContent !== label) phase.textContent = label;
+  }
+
+  function startMarch() {
+    // Leave the first requests to the player. Warm loads often finish before
+    // this point, and metered connections keep the single illustrated poster.
+    const connection = navigator.connection;
+    if (finished || progress >= 90 || document.hidden || document.documentElement.classList.contains("checking") ||
+        canvas.inert || document.body.classList.contains("choosing") || connection?.saveData ||
+        /2g|3g/.test(connection?.effectiveType) || reduced.matches ||
+        !window.DecompressionStream || !window.createImageBitmap) return;
+    reduced.addEventListener?.("change", onMotion);
+    const resolution = () => Math.round(party.clientWidth * Math.min(2, devicePixelRatio || 1));
+    const title = splash.querySelector(".title");
+    const titleY = () => {
+      const panel = party.getBoundingClientRect(), text = title.getBoundingClientRect();
+      return (panel.bottom - text.top - text.height / 2) * 1734 / panel.height;
+    };
+    const surface = () => {
+      const c = document.createElement("canvas");
+      c.width = resolution();
+      c.height = Math.round(c.width * 1734 / 780);
+      party.textContent = "";
+      party.appendChild(c);
+      return c;
+    };
+    const abort = new AbortController();
+    let worker, renderer, observer;
+    const ready = () => {
+      if (abort.signal.aborted) return;
+      party.classList.add("moving");
+      if (progress >= 90) return stop();
+      if (window.ResizeObserver) {
+        observer = new ResizeObserver(() => {
+          if (worker) worker.postMessage({width: resolution(), titleY: titleY()});
+          else renderer?.resize(resolution(), titleY());
+        });
+        observer.observe(splash);
+      }
+    };
+    const failed = () => {
+      if (!abort.signal.aborted) stop();
+    };
+    const script = file => new Promise((resolve, reject) => {
+      const tag = document.createElement("script");
+      tag.fetchPriority = "low";
+      tag.onload = resolve;
+      tag.onerror = reject;
+      tag.src = "Arrival/" + file;
+      document.head.appendChild(tag);
+    });
+    march = {
+      finish() {
+        if (worker) worker.postMessage("finish");
+        else renderer.finish();
+      },
+      dispose() {
+        abort.abort();
+        observer?.disconnect();
+        if (worker) {
+          if (party.classList.contains("moving")) worker.postMessage("dispose");
+          else worker.terminate();
+        }
+        renderer?.dispose();
+      }
+    };
+    async function mainThread() {
+      observer?.disconnect();
+      party.classList.remove("moving");
+      worker?.terminate();
+      worker = null;
+      if (finished || abort.signal.aborted) return;
+      try {
+        await Promise.all([script("spine-webgl.min.js"), script("march.js?v=13")]);
+        if (abort.signal.aborted) return;
+        renderer = await window.createMarch(surface(), "Arrival/", abort.signal);
+        if (abort.signal.aborted) return renderer.dispose();
+        renderer.resize(resolution(), titleY());
+        renderer.run(0, failed);
+        ready();
+      } catch { failed(); }
+    }
+    if (window.Worker && HTMLCanvasElement.prototype.transferControlToOffscreen) {
+      try {
+        worker = new Worker("Arrival/march.js?v=13");
+        worker.onerror = event => {
+          event.preventDefault();
+          if (party.classList.contains("moving")) failed();
+          else mainThread();
+        };
+        worker.onmessage = ({data}) => {
+          if (data === "ready") ready();
+          else if (data === "unsupported") mainThread();
+          else failed();
+        };
+        const offscreen = surface().transferControlToOffscreen();
+        worker.postMessage({canvas: offscreen, titleY: titleY(), delay: 0}, [offscreen]);
+        return;
+      } catch { /* Some browsers expose OffscreenCanvas without worker WebGL. */ }
+    }
+    mainThread();
+  }
+  if (location.protocol === "file:") {
+    retry.hidden = true;
+    fail("请通过本地服务打开游戏。");
+    return;
+  }
+  if (!window.WebAssembly || !window.WebGL2RenderingContext) {
+    fail("当前浏览器无法启动游戏，请更新浏览器并开启硬件加速。");
+    return;
+  }
+  // Some WebKit drivers accept ETC2 sub-image uploads at every mip level
+  // but overwrite level 0 and leave the smaller levels transparent. A single
+  // pixel checks Unity's sRGB storage path before committing the game canvas.
+  function brokenEtcMipmaps() {
+    const surface = document.createElement("canvas");
+    surface.width = surface.height = 1;
+    const gl = surface.getContext("webgl2", {antialias: false});
+    if (!gl) return false;
+    try {
+      const etc = gl.getExtension("WEBGL_compressed_texture_etc");
+      if (!etc) return false;
+      const program = gl.createProgram();
+      function attach(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, "#version 300 es\n" + source);
+        gl.compileShader(shader);
+        gl.attachShader(program, shader);
+      }
+      attach(gl.VERTEX_SHADER, "void main(){gl_Position=vec4(0,0,0,1); gl_PointSize=1.0;}");
+      attach(gl.FRAGMENT_SHADER, `
+        precision highp float;
+        uniform highp sampler2D atlas;
+        out vec4 color;
+        void main() {
+          color = vec4(texelFetch(atlas, ivec2(0), 0).r,
+                       texelFetch(atlas, ivec2(0), 1).g,
+                       texelFetch(atlas, ivec2(0), 2).b, 1.0);
+        }`);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
+      gl.useProgram(program);
+      const target = gl.TEXTURE_2D, format = etc.COMPRESSED_SRGB8_ALPHA8_ETC2_EAC;
+      gl.bindTexture(target, gl.createTexture());
+      gl.texStorage2D(target, 3, format, 64, 64);
+      gl.texParameteri(target, gl.TEXTURE_MAX_LEVEL, 2);
+      gl.texParameteri(target, gl.TEXTURE_MIN_FILTER, gl.NEAREST_MIPMAP_NEAREST);
+      // Each 4x4 EAC/ETC block has 8 alpha bytes then 8 RGB bytes.
+      // Write solid red, green, blue to levels 0, 1, 2 respectively.
+      for (let level = 0; level < 3; level++) {
+        const size = 64 >> level, blocks = new Uint8Array(size * size);
+        for (let i = 0; i < blocks.length; i += 16) blocks[i] = blocks[i + 8 + level] = 255;
+        gl.compressedTexSubImage2D(target, level, 0, 0, size, size, format, blocks);
+      }
+      gl.drawArrays(gl.POINTS, 0, 1);
+      const pixel = new Uint8Array(4);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      return !gl.isContextLost() && gl.getError() === gl.NO_ERROR && pixel[3] === 255 &&
+        (pixel[0] < 248 || pixel[1] < 248 || pixel[2] < 248);
+    } finally {
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+    }
+  }
+
+  function checkWebKitTextures() {
+    if (!navigator.vendor?.startsWith("Apple")) return;
+    try {
+      if (!brokenEtcMipmaps()) return;
+    } catch { return; }
+    // Let Unity decode the existing assets using its normal RGBA fallback.
+    // Limit the capability override to Unity, preserving its context options
+    // and the independent Spine renderer on the loading screen.
+    const original = canvas.getContext;
+    let configured;
+    canvas.getContext = function guardedContext(type, ...args) {
+      const gl = original.call(this, type, ...args);
+      if (type === "webgl2" && gl && gl !== configured) {
+        configured = gl;
+        // Emscripten can wrap this method before the first WebGL2 request.
+        if (canvas.getContext === guardedContext) delete canvas.getContext;
+        const list = gl.getSupportedExtensions.bind(gl), get = gl.getExtension.bind(gl);
+        const isEtc = name => /^WEBGL_compressed_texture_etc$/i.test(name);
+        gl.getSupportedExtensions = () => list()?.filter(name => !isEtc(name)) ?? null;
+        gl.getExtension = name => isEtc(name) ? null : get(name);
+      }
+      return gl;
+    };
+  }
+
+  // Unity handles the canvas buffer and input coordinates together. Re-evaluate
+  // the pixel budget when rotating or moving between different DPI displays.
+  function pixelRatio() {
+    return Math.min(window.devicePixelRatio || 1, 1080 / Math.max(canvas.clientWidth, 1));
+  }
+  const config = {
+    dataUrl: "Build/" + files.assets,
+    frameworkUrl: "Build/" + files.framework,
+    codeUrl: "Build/" + files.wasm,
+    // Only content-addressed builds are safe to reuse across releases.
+    cacheControl: url => /\/(?:[a-f0-9]{32}\.(?:data|wasm|framework\.js)\.unityweb|[a-z]+-[a-f0-9]{32}\.bundle)$/i.test(url)
+      ? "immutable" : "must-revalidate",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "Isekai",
+    productName: "异世界",
+    productVersion: files.version,
+    devicePixelRatio: pixelRatio(),
+    autoSyncPersistentDataPath: true,
+    errorHandler(cause) {
+      fail("游戏无法启动，请重新加载。", cause);
+      return true;
+    },
+    showBanner(message, type) {
+      if (type === "error") fail("启动失败，请检查网络和游戏文件后重试。", message);
+      else console.warn(message);
+    }
+  };
+  const loader = document.createElement("script");
+  loader.src = "Build/" + files.loader;
+  loader.onerror = () => fail("未能载入游戏，请检查网络和游戏文件后重试。");
+  loader.onload = async () => {
+    try {
+      checkWebKitTextures();
+      const player = await createUnityInstance(canvas, config, report);
+      if (!error.hidden) return;
+      try {
+        for (const file of [files.assets, files.wasm, files.framework])
+          localStorage.setItem("isekai:loaded:" + file.split(".")[1], file);
+      } catch { /* Loading does not depend on this hint. */ }
+      const resize = () => { player.Module.devicePixelRatio = pixelRatio(); };
+      resize();
+      window.addEventListener("resize", resize);
+      if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+      report(100);
+      finished = true;
+      stop();
+      window.isekaiOpening.loaded();
+      splash.hidden = true;
+      if (!canvas.inert) canvas.focus({preventScroll: true});
+    } catch (cause) {
+      fail("启动失败，请检查网络和游戏文件后重试。", cause);
+    }
+  };
+  document.head.appendChild(loader);
+  marchTimer = setTimeout(startMarch, 1600);
+  window.addEventListener("pagehide", stop, {once: true});
 })();
 </script>
 </body>
