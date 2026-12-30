@@ -7,13 +7,13 @@
   <title>异世界</title>
   <link rel="preload" href="Arrival/Opening.woff" as="font" type="font/woff" crossorigin fetchpriority="high">
   <link rel="preload" href="Arrival/OpeningRoute.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="Build/5a2b7b7b6889e81d458f695c22ad0d99.loader.js" as="script">
+  <link rel="preload" href="Build/7e76bde8dbaeed48c16532b0447b711c.loader.js" as="script">
   <script>
     // Hold the animated loading artwork until we know a saved game may exist.
     document.documentElement.classList.add("checking");
     // Start first-visit transfers before the script and stylesheet round trips.
     // Once Unity has cached a file, let its persistent cache serve it directly.
-    for (const file of ["a62be40b5e4ccfa13e19e40aee480b93.data.unityweb", "dea3b081b8bb1ebda4ab8a4e37f690c1.wasm.unityweb", "871800ce867b2291e4cee776bc3ddfe6.framework.js.unityweb"]) {
+    for (const file of ["a180d6b4dec44310f5171ef295575a09.data.unityweb", "9e2b99dc24dde154702946489838c16f.wasm.unityweb", "e12e7d5010d9b818d6fa4b27b3a4a34f.framework.js.unityweb"]) {
       try {
         if (localStorage.getItem("isekai:loaded:" + file.split(".")[1]) === file) continue;
       } catch { /* Storage can be disabled in private windows. */ }
@@ -183,10 +183,10 @@ button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   #arrival.ready, #arrival.ready::after { animation: none; }
 }
 </style>
-  <script defer src="Arrival/arrival.js?v=16"
+  <script defer src="Arrival/arrival.js?v=17"
           onerror="window.arrivalUnavailable = true"
-          data-loader="5a2b7b7b6889e81d458f695c22ad0d99.loader.js" data-framework="871800ce867b2291e4cee776bc3ddfe6.framework.js.unityweb"
-          data-wasm="dea3b081b8bb1ebda4ab8a4e37f690c1.wasm.unityweb" data-assets="a62be40b5e4ccfa13e19e40aee480b93.data.unityweb"
+          data-loader="7e76bde8dbaeed48c16532b0447b711c.loader.js" data-framework="e12e7d5010d9b818d6fa4b27b3a4a34f.framework.js.unityweb"
+          data-wasm="9e2b99dc24dde154702946489838c16f.wasm.unityweb" data-assets="a180d6b4dec44310f5171ef295575a09.data.unityweb"
           data-version="1.0"></script>
 </head>
 <body>

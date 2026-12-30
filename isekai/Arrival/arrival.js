@@ -171,6 +171,84 @@
     fail("当前浏览器无法启动游戏，请更新浏览器并开启硬件加速。");
     return;
   }
+  // Some WebKit drivers accept ETC2 sub-image uploads at every mip level
+  // but overwrite level 0 and leave the smaller levels transparent. A single
+  // pixel checks Unity's sRGB storage path before committing the game canvas.
+  function brokenEtcMipmaps() {
+    const surface = document.createElement("canvas");
+    surface.width = surface.height = 1;
+    const gl = surface.getContext("webgl2", {antialias: false});
+    if (!gl) return false;
+    try {
+      const etc = gl.getExtension("WEBGL_compressed_texture_etc");
+      if (!etc) return false;
+      const program = gl.createProgram();
+      function attach(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, "#version 300 es\n" + source);
+        gl.compileShader(shader);
+        gl.attachShader(program, shader);
+      }
+      attach(gl.VERTEX_SHADER, "void main(){gl_Position=vec4(0,0,0,1); gl_PointSize=1.0;}");
+      attach(gl.FRAGMENT_SHADER, `
+        precision highp float;
+        uniform highp sampler2D atlas;
+        out vec4 color;
+        void main() {
+          color = vec4(texelFetch(atlas, ivec2(0), 0).r,
+                       texelFetch(atlas, ivec2(0), 1).g,
+                       texelFetch(atlas, ivec2(0), 2).b, 1.0);
+        }`);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
+      gl.useProgram(program);
+      const target = gl.TEXTURE_2D, format = etc.COMPRESSED_SRGB8_ALPHA8_ETC2_EAC;
+      gl.bindTexture(target, gl.createTexture());
+      gl.texStorage2D(target, 3, format, 64, 64);
+      gl.texParameteri(target, gl.TEXTURE_MAX_LEVEL, 2);
+      gl.texParameteri(target, gl.TEXTURE_MIN_FILTER, gl.NEAREST_MIPMAP_NEAREST);
+      // Each 4x4 EAC/ETC block has 8 alpha bytes then 8 RGB bytes.
+      // Write solid red, green, blue to levels 0, 1, 2 respectively.
+      for (let level = 0; level < 3; level++) {
+        const size = 64 >> level, blocks = new Uint8Array(size * size);
+        for (let i = 0; i < blocks.length; i += 16) blocks[i] = blocks[i + 8 + level] = 255;
+        gl.compressedTexSubImage2D(target, level, 0, 0, size, size, format, blocks);
+      }
+      gl.drawArrays(gl.POINTS, 0, 1);
+      const pixel = new Uint8Array(4);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      return !gl.isContextLost() && gl.getError() === gl.NO_ERROR && pixel[3] === 255 &&
+        (pixel[0] < 248 || pixel[1] < 248 || pixel[2] < 248);
+    } finally {
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+    }
+  }
+
+  function checkWebKitTextures() {
+    if (!navigator.vendor?.startsWith("Apple")) return;
+    try {
+      if (!brokenEtcMipmaps()) return;
+    } catch { return; }
+    // Let Unity decode the existing assets using its normal RGBA fallback.
+    // Limit the capability override to Unity, preserving its context options
+    // and the independent Spine renderer on the loading screen.
+    const original = canvas.getContext;
+    let configured;
+    canvas.getContext = function guardedContext(type, ...args) {
+      const gl = original.call(this, type, ...args);
+      if (type === "webgl2" && gl && gl !== configured) {
+        configured = gl;
+        // Emscripten can wrap this method before the first WebGL2 request.
+        if (canvas.getContext === guardedContext) delete canvas.getContext;
+        const list = gl.getSupportedExtensions.bind(gl), get = gl.getExtension.bind(gl);
+        const isEtc = name => /^WEBGL_compressed_texture_etc$/i.test(name);
+        gl.getSupportedExtensions = () => list()?.filter(name => !isEtc(name)) ?? null;
+        gl.getExtension = name => isEtc(name) ? null : get(name);
+      }
+      return gl;
+    };
+  }
+
   // Unity handles the canvas buffer and input coordinates together. Re-evaluate
   // the pixel budget when rotating or moving between different DPI displays.
   function pixelRatio() {
@@ -203,6 +281,7 @@
   loader.onerror = () => fail("未能载入游戏，请检查网络和游戏文件后重试。");
   loader.onload = async () => {
     try {
+      checkWebKitTextures();
       const player = await createUnityInstance(canvas, config, value => {
         const p = Math.floor(value * 100);
         window.isekaiOpening?.progress(p);
